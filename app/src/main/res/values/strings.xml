@@ -1,0 +1,806 @@
+<resources>
+    <string name="app_name">Aplikasi Stock Opname Perpus</string>
+    <string name="action_go">Go</string>
+    <string name="baking_title">Baking with Gemini</string>
+    <string name="label_prompt">Prompt</string>
+    <string name="prompt_placeholder">Provide a recipe for the baked goods in the image</string>
+    <string name="image1_description">Cupcake</string>
+    <string name="image2_description">Cookies</string>
+    <string name="image3_description">Cake</string>
+    <string name="results_placeholder">(Results will appear here)</string>
+    <string name="title_activity_uhf_init">Aplikasi Stock Opname Perpus</string>
+    <string name="title_activity_stock_opname">Stock Opname</string>
+    <string name="title_activity_import_export">Import/Export</string>
+    <string name="title_activity_report">Report Opname</string>
+    <string name="import_data">Import Data</string>
+    <string-array name="filter_status_options">
+        <item>Semua</item>
+        <item>Ditemukan</item>
+        <item>Belum Ditemukan</item>
+    </string-array>
+        <string name="export_notification_title_starting">Ekspor Data</string>
+        <string name="export_notification_message_starting">Memulai proses ekspor...</string>
+        <string name="export_notification_title_failed">Ekspor Gagal</string>
+        <string name="export_error_unsupported_format">Format file tidak didukung: %s</string>
+        <string name="export_error_creating_public_file">Gagal membuat file ekspor di penyimpanan
+            publik.
+        </string>
+    <string name="export_error_opening_stream">Gagal membuka stream untuk menulis file.</string>
+    <string name="export_notification_title_progress">Ekspor Data</string>
+    <string name="export_notification_message_collecting_data">Mengumpulkan data...</string>
+    <string name="export_error_invalid_opname_id">ID Laporan Opname tidak valid untuk ekspor.</string>
+    <string name="export_error_unknown_type">Tipe ekspor tidak dikenal: %s</string>
+    <string name="export_success_message">Ekspor berhasil: %d item diekspor.</string>
+    <string name="export_success_path_saf">File disimpan sesuai pilihan Anda.</string>
+    <string name="export_success_path_public">Disimpan di: %s</string>
+    <string name="export_notification_title_success">Ekspor Selesai</string>
+    <string name="export_no_data">Tidak ada data untuk diekspor.</string>
+    <string name="export_notification_title_complete">Ekspor Selesai</string>
+    <string name="export_error_unexpected">Kesalahan tak terduga: %s</string>
+    <string name="waiting_for_scan">Menunggu scan...</string>
+    <string name="error_prefix">Error: %s</string> <!-- %s akan digantikan oleh pesan error -->
+    <string name="start_opname_session">Silakan mulai sesi opname.</string>
+    <string name="uhf_stop_scan">Berhenti Scan</string>
+    <string name="uhf_start_scan">Mulai Scan</string>
+    <string name="stop_scan_before_saving">Hentikan scan terlebih dahulu sebelum menyimpan.</string>
+    <string name="stop_scan_before_action">Hentikan scan terlebih dahulu sebelum import.</string>
+    <string name="wait_for_loading_to_finish">Harap tunggu proses loading selesai.</string>
+    <string name="save_opname_results_title">Simpan Hasil Stock Opname?</string>
+    <string name="save_confirmation_message_prefix">Apakah Anda yakin ingin menyimpan hasil opname saat ini dengan nama "%1$s"?</string>
+    <string name="opname_data_will_be_recorded">Data yang sudah ada akan dicatat.</string>
+    <string name="scan_status_will_be_reset">Status scan akan direset untuk sesi baru.</string>
+    <string name="save_and_export_txt">Simpan &amp; Export TXT</string>
+    <string name="save_and_export_results">Simpan Data Stock Opname</string>
+    <string name="opname_saved_report_id">Hasil opname disimpan. Report ID: %2$s.</string> <!-- %1$d untuk integer -->
+    <string name="data_exported_to">Data ditemukan juga diekspor ke: %s</string>
+    <string name="no_data_to_export_or_failed">Tidak ada data ditemukan untuk diexport atau export
+        gagal.
+    </string>
+    <string name="failed_to_save_opname_session">Gagal menyimpan sesi opname. %1$s</string>
+    <string name="save_only">Simpan Saja</string>
+    <string name="cancel">Batal</string>
+    <string-array name="lock_types_array">
+        <item>Buka (Unlock)</item>
+        <item>Kunci Sementara (PermaUnlock)</item>
+        <item>Kunci Permanen (Lock)</item>
+        <item>Kunci Memori EPC</item>
+        <item>Kunci Memori TID</item>
+        <item>Kunci Memori User</item>
+        <item>Kunci Password Akses</item>
+        <item>Kunci Password Kill</item>
+        <!-- Tambahkan tipe kunci lain yang didukung SDK Chainway -->
+    </string-array>
+    <string name="title_activity_read_write_tag">Baca/Tulis Tag RFID</string>
+    <string name="tab_title_read">Baca Tag</string>
+    <string name="tab_title_write">Tulis Tag</string>
+    <string name="read_instruction">Dekatkan tag RFID ke reader untuk membaca EPC.</string>
+    <string name="read_mode_single">Baca Tunggal</string>
+    <string name="read_mode_continuous">Baca Kontinu</string>
+    <string name="start_read">Mulai Baca</string>
+    <string name="stop_read">Stop</string>
+    <string name="last_epc_label">EPC Terakhir Dibaca:</string>
+    <string name="list_of_epcs_label">Daftar EPC Ditemukan (Kontinu):</string>
+    <string name="write_instruction">Letakkan satu tag yang akan ditulis di atas reader.</string>
+    <string name="current_epc_hex_hint">EPC Tag Saat Ini (HEX)</string>
+    <string name="read_target_tag_button">Baca Tag Target</string>
+    <string name="new_epc_hex_hint">EPC Baru (HEX)</string>
+    <string name="new_epc_hex_helper">Contoh: E2...ABCD (Genap, maks 24 hex / 12 byte)</string>
+    <string name="ascii_preview_label">Preview ASCII (jika valid):</string>
+    <string name="write_new_epc_button">Tulis EPC Baru</string>
+    <string name="lock_section_label">Penguncian Tag (Operasi Kritis!)</string>
+    <string name="lock_warning_text">PERHATIAN: Mengunci tag mungkin bersifat permanen atau memerlukan password untuk membuka. Pastikan Anda mengerti konsekuensinya.</string>
+    <string name="lock_tag_button">Kunci Tag (dengan EPC saat ini)</string>
+    <string name="select_lock_type_prompt">Pilih Tipe Kunci...</string>
+    <string name="access_password_hint">Password Akses (HEX, 8 char)</string>
+    <string name="clear_list">Clear</string>
+    <string name="access_password_helper">Dibutuhkan untuk beberapa operasi kunci/buka kunci</string>
+    <string name="error_invalid_hex_format_multiple_of_4">HEX tidak valid (0-9, A-F, kelipatan 4)</string>
+    <string name="error_invalid_password_format_8_hex">Password 8 char HEX (0-9, A-F)</string>
+    <string name="no_tag_found_placeholder">Tidak ada tag</string>
+    <string name="operation_successful">Operasi berhasil</string>
+    <string name="operation_failed">Operasi gagal</string>
+    <string name="lock_operation_successful">Operasi kunci berhasil</string>
+    <string name="lock_operation_failed">Operasi kunci gagal</string>
+    <string name="invalid_hex_for_ascii_preview">(HEX tidak valid untuk preview)</string>
+    <string name="ascii_conversion_error">(Error konversi ASCII)</string>
+    <string name="tab_description_prefix">Tab:</string>
+    <string name="title_activity_setup">Reader Setup</string>
+        <!-- String yang sudah Anda miliki -->
+        <string name="label_power">Output Power:</string>
+        <string name="hint_select_power">Select Power (dBm)</string>
+        <string name="button_get">Get</string>
+        <string name="button_set">Set</string>
+        <string name="button_factory_reset">Factory Reset</string>
+        <string name="label_frequency_region">Frequency Region:</string>
+        <string name="content_desc_select_power">Select output power in dBm</string>
+        <string-array name="power_options_dbm">
+            <item>5</item> <!-- Hanya angka untuk kemudahan parsing di ViewModel -->
+            <item>10</item>
+            <item>15</item>
+            <item>20</item>
+            <item>25</item>
+            <item>30</item>
+        </string-array>
+        <string-array name="frequency_regions">
+            <item>FCC (US)</item>
+            <item>ETSI (EU)</item>
+            <item>China 840-845MHz</item>
+            <item>China 920-925MHz</item>
+            <item>Korea</item>
+            <item>Brazil</item>
+            <item>Australia</item>
+            <!-- Tambahkan region lainnya sesuai kebutuhan SDK -->
+        </string-array>
+
+        <!-- String BARU untuk Parameter Tambahan -->
+
+        <!-- Frequency Hopping -->
+        <string name="label_freq_hopping">Frequency Hopping:</string>
+        <string name="radio_button_freq_hopping_us">US Type</string>
+        <string name="radio_button_freq_hopping_others">Others</string>
+        <string name="hint_select_freq_hopping_table">Select Hopping Table</string>
+        <string name="button_set_freq_hopping">Set Frequency Hopping</string>
+        <!-- Tambahkan string-array untuk freq_hopping_tables jika opsinya tetap -->
+        <string-array name="freq_hopping_tables">
+            <item>Table 1</item>
+            <item>Table 2</item>
+            <item>Custom (Not Implemented)</item>
+        </string-array>
+
+
+        <!-- Protocol -->
+        <string name="label_protocol">Protocol:</string>
+        <string name="hint_select_protocol">Select Protocol</string>
+        <!-- Tambahkan string-array untuk protocols -->
+        <string-array name="protocols">
+            <item>GEN2</item>
+            <item>ISO18000-6B</item>
+            <item>IPX</item>
+            <!-- Tambahkan protokol lain yang didukung -->
+        </string-array>
+
+        <!-- RFLink Profile -->
+        <string name="label_rflink_profile">RFLink Profile:</string>
+        <string name="hint_select_rflink_profile">Select RFLink Profile</string>
+        <!-- Tambahkan string-array untuk rflink_profiles -->
+        <string-array name="rflink_profiles">
+            <item>Profile 0 (High Throughput)</item>
+            <item>Profile 1 (Dense Reader)</item>
+            <item>Profile 2 (Resistant)</item>
+            <!-- Tambahkan profil lain yang didukung -->
+        </string-array>
+
+        <!-- Memory Bank (Inventory) -->
+        <string name="label_memory_bank">Memory Bank (Inventory):</string>
+        <string name="hint_select_memory_bank">Select Memory Bank</string>
+        <string name="hint_memory_bank_offset">Offset (Words)</string>
+        <string name="hint_memory_bank_length">Length (Words)</string>
+        <!-- Tambahkan string-array untuk memory_banks -->
+        <string-array name="memory_banks">
+            <item>RESERVED</item>
+            <item>EPC</item>
+            <item>TID</item>
+            <item>USER</item>
+        </string-array>
+
+        <!-- Session Gen2 -->
+        <string name="label_session_gen2">Gen2 Session:</string>
+        <string name="hint_select_session_id">Session ID (S0-S3)</string>
+        <string name="hint_select_inventoried_flag">Target (A/B)</string>
+        <!-- Tambahkan string-array untuk session_ids dan inventoried_flags -->
+        <string-array name="session_ids">
+            <item>S0</item>
+            <item>S1</item>
+            <item>S2</item>
+            <item>S3</item>
+        </string-array>
+        <string-array name="inventoried_flags">
+            <item>TARGET A</item>
+            <item>TARGET B</item>
+        </string-array>
+
+        <!-- Fast Inventory -->
+        <string name="label_fast_inventory">Fast Inventory:</string>
+        <string name="radio_button_fast_inventory_open">Open</string>
+        <string name="radio_button_fast_inventory_close">Close</string>
+        <!-- Untuk Switch: <string name="switch_fast_inventory">Enable Fast Inventory</string> -->
+
+        <!-- Additional Settings (Switches) -->
+        <string name="label_additional_settings">Additional Settings:</string>
+        <string name="switch_tag_focus">Enable TagFocus</string>
+        <string name="switch_fast_id">Enable FastID</string>
+
+        <!-- Messages & Dialogs -->
+        <string name="toast_select_valid_power">Please select a valid power value.</string>
+        <string name="toast_select_region">Please select a region.</string>
+        <string name="toast_select_hopping_type_table">Please select hopping type and table.</string>
+        <string name="toast_select_protocol">Please select a protocol.</string>
+        <string name="toast_select_rflink_profile">Please select an RFLink profile.</string>
+        <string name="toast_select_memory_bank">Please select a Memory Bank.</string>
+        <string name="toast_select_session_target">Please select Session ID and Target.</string>
+        <string name="dialog_title_factory_reset">Factory Reset</string>
+        <string name="dialog_message_factory_reset">Are you sure you want to perform a factory reset? All settings will revert to factory defaults.</string>
+        <string name="dialog_button_reset">Reset</string>
+        <string name="dialog_button_cancel">Cancel</string>
+
+        <string name="label_get_protocol">Get Protocol</string> <!-- Contoh jika ada tombol Get terpisah -->
+    <string name="title_activity_radar">Pelacakan Tag (Radar)</string>
+    <string name="hint_epc_target">EPC Target (Opsional)</string>
+    <string name="status_radar_idle">Siap untuk melacak</string>
+    <string name="label_search_range">Jangkauan/Daya</string>
+    <string name="button_start_tracking">MULAI</string>
+    <string name="button_stop_tracking">HENTIKAN</string>
+    <!-- Pesan Toast/Status -->
+    <string name="reader_not_ready">Reader belum siap. Coba lagi.</string>
+    <string name="tracking_already_running">Pelacakan sudah berjalan.</string>
+    <string name="failed_to_start_tracking">Gagal memulai pelacakan radar.</string>
+    <string name="tracking_started">Pelacakan radar dimulai...</string>
+    <string name="tracking_stopped">Pelacakan radar dihentikan.</string>
+    <string name="failed_set_distance_param">Gagal mengatur parameter jarak.</string>
+    <string name="uhf_reader_init_success">SIMULASI: Reader UHF berhasil diinisialisasi</string>
+    <string name="uhf_reader_init_failed">Gagal inisialisasi reader UHF</string>
+
+        <!-- String untuk StockOpnameViewModel -->
+        <string name="sdk_error_prefix">SDK Error: %s</string>
+        <string name="uhf_scan_finished">UHF scan selesai.</string>
+        <string name="opname_session_started">Sesi opname dimulai. Pindai item.</string>
+
+        <!-- Digunakan di processScannedIdentifier -->
+        <!-- %1$s: ScanMethod (UHF/Barcode), %2$s: Identifier (EPC/Barcode), %3$s: Judul Buku -->
+        <string name="scan_success_item_found">%1$s: Ditemukan item %2$s (%3$s).</string>
+        <!-- %1$s: ScanMethod (UHF/Barcode), %2$s: Identifier (EPC/Barcode), %3$s: Judul Buku -->
+        <string name="scan_already_found">%1$s: Item %2$s (%3$s) sudah ditemukan sebelumnya.</string>
+        <!-- %1$s: ScanMethod (UHF/Barcode), %2$s: Identifier (EPC/Barcode) -->
+        <string name="scan_item_not_in_master">%1$s: Item %2$s tidak ada dalam daftar master.</string>
+
+        <!-- Digunakan di toggleUhfScan dan toggleBarcodeScan -->
+        <string name="stop_barcode_scan_first">Hentikan pemindaian barcode terlebih dahulu.</string>
+        <string name="uhf_scan_starting">Memulai pemindaian UHF...</string>
+        <string name="stop_uhf_scan_first">Hentikan pemindaian UHF terlebih dahulu.</string>
+        <string name="barcode_scan_starting">Memulai pemindaian barcode...</string>
+        <string name="barcode_scan_stopped_manual">Pemindaian barcode dihentikan.</string>
+
+                <!-- %1$s: Nama Sesi Opname -->
+        <string name="opname_session_saved_and_reset">Sesi opname \'%1$s\' berhasil disimpan. Sesi baru dimulai.</string>
+
+                <!-- String untuk filter -->
+        <string name="filter_semua">Semua</string>
+        <string name="filter_ditemukan">Ditemukan</string>
+        <string name="filter_belum_ditemukan">Belum Ditemukan</string>
+        <string name="filter_belum_scan">Belum Scan</string>
+
+
+        <!-- String untuk dialog penyimpanan -->
+        <string name="dialog_save_opname_title">Simpan Sesi Stock Opname</string>
+        <string name="dialog_opname_name_hint">Nama Sesi Opname (cth: Opname Bulanan)</string>
+        <string name="dialog_export_to_txt">Ekspor ke file .txt?</string>
+        <string name="dialog_button_save">Simpan</string>
+        <string name="opname_name_cannot_be_empty">Nama sesi opname tidak boleh kosong.</string>
+        <string name="save_opname_success">Sesi opname berhasil disimpan.</string>
+        <string name="save_opname_success_with_export">Sesi opname berhasil disimpan dan diekspor ke %s</string>
+        <string name="save_opname_failed">Gagal menyimpan sesi opname.</string>
+        <string name="export_permission_denied">Izin penyimpanan ditolak. Tidak dapat mengekspor file.</string>
+        <string name="error_creating_export_file">Gagal membuat file ekspor.</string>
+
+        <!-- String untuk UI Lainnya di Activity -->
+        <string name="label_total_books">Total:</string>
+        <string name="label_found_books">Ditemukan:</string>
+        <string name="label_missing_books">Belum Scan:</string>
+        <string name="button_start_uhf_scan">Scan UHF</string>
+        <string name="button_start_barcode_scan">Barcode</string>
+        <string name="button_stop_uhf_scan">Stop UHF</string>
+        <string name="button_stop_barcode_scan">Stop Barcode</string>
+        <string name="button_trigger_barcode_scan">Scan Barcode</string>
+        <string name="button_save_opname">Simpan Opname</string>
+        <string name="button_load_master_data">Muat Data Master</string>
+        <string name="scan_active_tap_to_stop">SCAN AKTIF (TAP UNTUK STOP)</string>
+        <string name="scan_ready_prompt">Siap untuk scan</string>
+        <string name="scan_barcode_active_tap_to_stop">SCAN BARCODE AKTIF (TAP UNTUK STOP)</string>
+        <string name="total_books_label">Total:</string>
+        <string name="filter_status_hint_label">Filter Status</string>
+        <string name="filter_status_hint_actv">Pilih status</string>
+    <string name="app_logo_description">Aplikasi Stok Opname</string>>
+        <!-- ... string lainnya ... -->
+
+        <!-- Untuk item yang sudah pernah diproses/discan dalam sesi ini -->
+        <!-- %1$s: Metode Scan (mis. "UHF", "Barcode") -->
+        <!-- %2$s: Identifier (mis. EPC Tag atau Nomor Barcode) -->
+        <!-- %3$s: Judul Buku -->
+        <string name="scan_already_processed">%1$s: Item \'%3$s\' (ID: %2$s) sudah pernah diproses.</string>
+
+        <!-- Untuk item yang berhasil ditemukan di lokasi yang benar -->
+        <!-- %1$s: Metode Scan -->
+        <!-- %2$s: Identifier -->
+        <!-- %3$s: Judul Buku -->
+        <!-- %4$s: Lokasi Aktual Penemuan -->
+        <string name="scan_success_item_found_location">%1$s: Ditemukan! \'%3$s\' (ID: %2$s) di lokasi yang benar: %4$s.</string>
+
+        <!-- Untuk item yang berhasil ditemukan TAPI di lokasi yang salah -->
+        <!-- %1$s: Metode Scan -->
+        <!-- %2$s: Identifier -->
+        <!-- %3$s: Judul Buku -->
+        <!-- %4$s: Lokasi Aktual Penemuan -->
+        <!-- %5$s: Lokasi Seharusnya -->
+        <string name="scan_success_item_misplaced">%1$s: Lokasi Salah! \'%3$s\' (ID: %2$s). Ditemukan di %4$s, seharusnya di %5$s.</string>
+
+        <!-- String lain yang mungkin sudah ada atau Anda butuhkan -->
+        <string name="uhf_scan_stopped">Scan UHF dihentikan.</string>
+        <string name="barcode_scan_stopped">Scan Barcode dihentikan.</string>
+    <string name="opname_session_saved_successfully">Sesi opname \'%1$s\' berhasil disimpan.</string>
+    <string name="no_active_session_to_save">Tidak ada sesi yang dapat disimpan</string>
+    <string name="no_scanned_data_to_save">Tidak ada data untuk disimpan</string>
+    <string name="save_label">Simpan</string>
+    <string name="baca_tunggal">Read</string>
+    <string name="mulai_baca_kontinu">Read</string>
+    <string name="status_membaca">Status: Membaca...</string>
+    <string name="status_idle">Status: Idle</string>
+    <string name="status_error">Status: Error</string>
+    <string name="status_membaca_target">Membaca target...</string>
+    <string name="status_membaca_tag_target_detail">Status: Membaca tag target...</string>
+    <string name="error_epc_length_exceeded">Panjang EPC melebihi %1$d karakter.</string>
+    <string name="error_read_target_tag_first">Baca tag target terlebih dahulu.</string>
+    <string name="status_target_epc_undefined">Status: Target EPC belum ditentukan.</string>
+    <string name="error_invalid_new_epc_hex_format">Format HEX EPC baru tidak valid.</string>
+    <string name="status_writing_new_epc">Status: Menulis EPC baru...</string>
+    <string name="error_read_target_tag_for_lock">Baca tag target terlebih dahulu untuk operasi kunci.</string>
+    <string name="error_invalid_access_password_for_lock">Format password akses tidak valid untuk mengunci.</string>
+    <string name="status_locking_tag">Status: Mengunci tag...</string>
+    <string name="target_epc_status">Target EPC: %1$s</string>
+    <string name="status_membaca_target_simple">Membaca target...</string> <!-- Sesuaikan jika berbeda dengan status_membaca_target -->
+    <string name="target_epc_not_found_or_failed">Target EPC: Belum ada atau gagal dibaca.</string>
+    <string name="status_prefix">Status: %1$s</string>
+        <!-- Pesan Umum dan Status -->
+        <string name="filter_all">Semua</string>
+        <string name="title_not_available">Judul Tidak Tersedia</string>
+        <string name="unknown_location">Lokasi Tidak Diketahui</string>
+        <string name="saving_opname_session">Menyimpan sesi opname...</string>
+        <string name="saving_message">Menyimpan...</string>
+        <string name="no_relevant_data_to_save">Tidak ada data relevan untuk disimpan.</string>
+        <string name="items_marked_as_missing">%d item ditandai sebagai hilang.</string>
+
+        <!-- Nama Sesi Opname -->
+        <string name="default_session_name_prefix">SesiOpname_</string>
+        <string name="opname_session_started_with_name">Sesi opname \'%s\' dimulai.</string>
+
+        <!-- Pesan Error -->
+        <string name="error_loading_books">Gagal memuat data buku: %s</string>
+        <string name="error_ui_update">Gagal memperbarui UI: %s</string>
+        <string name="error_starting_new_session">Gagal memulai sesi opname baru: %s</string>
+        <string name="error_session_not_ready_for_scan">Sesi belum siap atau ada error. Tidak bisa memulai pemindaian.</string>
+        <string name="error_invalid_session_for_saving">Status sesi tidak valid untuk disimpan.</string>
+        <string name="error_saving_session_to_db_no_id">Gagal menyimpan sesi ke database (tidak ada ID laporan yang dihasilkan).</string>
+        <string name="error_saving_session_generic">Gagal menyimpan sesi: %s</string>
+
+        <!-- Status Pemindaian dan Pesan SDK -->
+        <string name="uhf_scan_stopped_by_user">Pemindaian UHF dihentikan oleh pengguna.</string>
+        <string name="barcode_scan_stopped_by_user">Pemindaian Barcode dihentikan oleh pengguna.</string>
+        <string name="default_scan_location_uhf">LokasiScanUHF</string> <!-- Ganti dengan lokasi default yang sesuai -->
+        <string name="default_scan_location_barcode">LokasiScanBarcode</string> <!-- Ganti dengan lokasi default yang sesuai -->
+
+        <!-- Pesan Hasil Pemindaian Item -->
+        <string name="scan_unexpected_already_logged">Item tak terduga dengan ID %s sudah dicatat.</string>
+        <string name="unknown_item_title_prefix">Item Tidak Dikenal (%s)</string>
+        <string name="new_barcode_item_prefix">BARCODE_BARU_</string> <!-- Prefix untuk RFID tag dari item barcode baru -->
+        <string name="master_item_no_rfid_prefix">MASTER_NONRFID_</string> <!-- Prefix untuk RFID tag dari item master tanpa RFID -->
+
+
+        <!-- Label Filter (Anda mungkin sudah punya ini) -->
+        <string name="filter_found">Ditemukan</string> <!-- Sesuaikan dengan OpnameStatus.FOUND_CORRECT_LOCATION -->
+        <string name="filter_not_found_yet">Belum Ditemukan</string> <!-- Sesuaikan dengan OpnameStatus.NOT_SCANNED -->
+        <string name="filter_misplaced">Salah Lokasi</string> <!-- Sesuaikan dengan OpnameStatus.FOUND_WRONG_LOCATION -->
+        <string name="filter_new_or_unexpected">Baru/Tak Terduga</string> <!-- Untuk item dengan isNewOrUnexpected=true atau OpnameStatus.NEW_ITEM atau item di temporaryUnexpectedItems -->
+        <string name="filter_missing_final">Hilang (Final)</string> <!-- Sesuaikan dengan OpnameStatus.MISSING -->
+    <string name="opname_session_not_started">Sesi opname belum dimulai. Mulai sesi baru atau pindai item.</string>
+    <string name="error_updating_book_status_in_db">Gagal memperbarui status buku \'%1$s\' di database.</string>
+    <string name="error_marking_missing">Gagal menandai item sebagai hilang: %1$s</string>
+    <string name="pairing_status_not_paired">Not Paired</string>
+    <string name="pairing_status_pending">Pairing Pending</string>
+    <string name="pairing_status_paired_write_pending">Paired (Write Pending)</string>
+    <string name="pairing_status_paired_write_success">Paired (Write Success)</string>
+    <string name="pairing_status_paired_write_failed">Paired (Write Failed)</string>
+    <string name="pairing_status_pairing_failed">Pairing Failed</string>
+    <string name="opname_status_not_scanned">Belum Scan</string>
+    <string name="opname_status_found_correct">Ditemukan</string>
+    <string name="opname_status_found_wrong_location">Salah Lokasi</string>
+    <string name="opname_last_seen_at_location_prefix">Terlihat di: %s</string>
+    <string name="opname_status_missing">Hilang</string>
+    <string name="opname_status_new_item">Baru/Tak Terduga</string>
+    <string name="opname_detected_at_prefix">Terdeteksi pada: %s</string>
+    <string name="location_not_available">Lokasi Tidak Tersedia</string>
+    <string name="unknown_title">Judul Tidak Diketahui</string>
+    <string name="new_barcode_item_rfid_placeholder_prefix">Item Baru</string>
+    <string name="opname_session_saved_no_items">Sesi opname disimpan, tetapi tidak ada item yang ditemukan.</string>
+    <string name="error_no_items_to_save">Tidak ada item yang ditemukan</string>
+    <string name="error_saving_opname_session_db">Gagal menyimpan sesi opname</string>
+    <string name="error_saving_opname_session_exception">Gagal menyimpan sesi opname: %s</string>
+    <string name="dialog_mark_missing_title">Tandai sebagai Hilang</string>
+    <string name="dialog_mark_missing_message">Apakah Anda yakin ingin menandai buku \'%s\' sebagai hilang?</string>
+    <string name="action_mark_missing">Tandai sebagai Hilang</string>"
+    <string name="error_opening_import_export_page">Gagal membuka halaman Import/Export</string>
+    <string name="toast_session_name_cannot_be_empty">Nama sesi opname tidak boleh kosong.</string>
+    <string name="toast_new_session_started">Sesi opname baru dimulai.</string>
+    <string name="toast_session_name_updated">Nama sesi opname berhasil diperbarui.</string>
+    <string name="stop_scan_before_new_session">Hentikan pemindaian sebelum memulai sesi baru.</string>"
+    <string name="dialog_new_session_title">Mulai sesi baru?</string>
+    <string name="dialog_new_session_warning_unsaved_data">Terdapat data yang belum disimpan. Yakin ingin memulai sesi baru?</string>
+    <string name="action_start_new">Mulai sesi baru</string>
+    <string name="dialog_new_session_confirmation">Konfirmasi memulai sesi baru?</string>
+    <string name="status_loading_data">Memuat data...</string>
+    <string name="no_scanned_or_marked_data_to_save">Tidak ada data yang bisa disimpan.</string>
+    <string name="default_opname_session_name_format">SesiOpname_%1$s</string>
+    <string name="button_start_new_session">Mulai sesi baru</string>
+    <string name="button_import_data">Import Data</string>
+    <string name="button_save_name">Simpan Nama Sesi</string>
+    <string name="label_session_name">Nama Sesi Opname</string>
+    <string name="hint_edit_session_name">Edit Nama Sesi Opname</string>
+    <string name="stat_total_master">Total Master</string>
+    <string name="stat_found">Ditemukan</string>
+    <string name="stat_misplaced">Salah Lokasi</string>
+    <string name="stat_missing">Tidak Ditemukan</string>
+    <string name="stat_new_unexpected">Baru/Tak Terduga</string>
+    <string name="filter_status_hint">Filter Status</string>
+    <string name="button_mark_selected_missing">Tandai sebagai Hilang</string>
+    <string name="button_save_opname_results">Simpan Hasil Opname</string>
+    <string name="cd_status_icon">Status Icon</string>
+    <string name="export_error_missing_export_type">Tipe ekspor tidak ditemukan dalam input data.</string>
+    <string name="export_error_missing_file_format">Format file tidak ditemukan dalam input data.</string>
+    <string name="export_error_unknown_mime_type">Tipe MIME tidak diketahui untuk format: %s</string>
+    <string name="export_error_opening_uri_stream">Gagal membuka stream dari URI: %s</string>
+    <string name="export_error_opening_file_stream">Gagal membuka stream untuk file: %s</string>
+    <string name="tab_title_read_tag">Read</string>
+    <string name="tab_title_write_tag">Write</string>
+    <string name="status_radar_searching_all">Mencari semua tag</string>
+    <string name="status_radar_searching_target">Mencari tag target: %s</string>
+    <string name="uhf_scan_finished_or_stopped">Scan UHF selesai atau dihentikan.</string>
+    <string name="uhf_scan_stopping_user">Scan UHF dihentikan oleh pengguna.</string>
+    <string name="error_radar_active_stop_first">Error: Radar aktif. Hentikan terlebih dahulu.</string>
+    <string name="scan_stopped_before_saving_wait">Scan dihentikan sebelum menyimpan.</string>
+    <string name="error_prefix_colon">Error: %s</string>
+        <!-- ... string lain ... -->
+    <string name="hint_epc_target_radar">Masukkan EPC atau Pilih dari Daftar</string>
+    <string name="button_pilih_epc">Pilih</string>
+    <string name="status_radar_idle_search_all">Radar Idle (Siap Cari Semua)</string>
+    <string name="status_radar_idle_search_target">Radar Idle (Target: %s)</string>
+    <string name="label_search_range_radar">Jangkauan Pencarian</string>
+    <string name="text_range_min_radar">Semua</string> <!-- Contoh untuk progress 0 -->
+    <string name="text_range_max_radar">Spesifik</string> <!-- Contoh untuk progress > 0 -->
+    <string name="button_start_tracking_radar">Mulai Lacak</string>
+    <string name="button_stop_tracking_radar">Hentikan</string>
+    <string name="toast_epc_selected">EPC Dipilih: %s</string>
+
+        <!-- String untuk SelectTagDialogFragment jika Anda menggunakannya -->
+    <string name="title_select_rfid_tag_dialog">Pilih Tag RFID dari Buku</string>
+    <string name="action_cancel">Batal</string>
+    <string name="error_loading_books_message">Error: %s</string>
+    <string name="message_no_books_found_or_tagged">Tidak ada buku yang cocok atau sudah memiliki RFID.</string>
+    <!-- Status Opname Disederhanakan -->
+    <string name="opname_status_not_scanned_simplified">Belum Discan</string>
+    <string name="opname_status_found_simplified">DITEMUKAN</string>
+    <string name="opname_status_missing_simplified">HILANG</string> <!-- Bisa sama dengan yang lama -->
+    <string name="opname_status_new_item_simplified">ITEM BARU</string> <!-- Bisa sama dengan yang lama -->
+
+    <string name="opname_last_seen_at_location_prefix_short">di %s</string> <!-- Info lokasi scan -->
+
+    <!-- Pesan Scan Disederhanakan -->
+    <string name="scan_already_processed_simplified">%1$s %2$s sudah diproses: %3$s</string>
+    <string name="scan_success_item_found_simplified">%1$s %2$s ditemukan: %3$s (di %4$s)</string>
+    <string name="scan_new_item_added_to_master_simplified">Item baru %s ditambahkan ke master</string>
+    <string name="scan_unexpected_already_logged_simplified">Item baru %s sudah dicatat</string>
+
+
+    <!-- Filter Disederhanakan (sesuaikan dengan arrays.xml Anda) -->
+    <string name="filter_found_simplified">Ditemukan</string>
+    <string name="filter_not_found_yet_simplified">Belum Discan</string>
+    <!-- Hapus string untuk filter_misplaced -->
+    <string name="filter_new_or_unexpected_simplified">Item Baru/Tak Terduga</string>
+    <string name="filter_missing_final_simplified">Hilang (Final)</string>
+
+    <!-- Pesan Lain -->
+    <string name="default_scan_location_rfid">Scan RFID</string>
+    <string name="no_data_changes_to_save">Tidak ada perubahan data untuk disimpan.</string>
+
+    <!-- Jika Anda membuat array filter baru -->
+    <string-array name="filter_status_options_simplified">
+        <item>@string/filter_all</item>
+        <item>@string/filter_found_simplified</item>
+        <item>@string/filter_not_found_yet_simplified</item>
+        <item>@string/filter_new_or_unexpected_simplified</item>
+        <item>@string/filter_missing_final_simplified</item>
+    </string-array>
+    <string name="hint_select_region">Silakan pilih region</string>
+    <string name="hint_enter_freq_hopping_value">Silakan masukkan nilai freq hopping</string>
+        <!-- Judul Activity (jika Anda menggunakan Toolbar) -->
+        <string name="title_activity_book_tagging">Penandaan Buku RFID</string>
+
+        <!-- Hint dan Label untuk Input & Status -->
+        <string name="hint_item_code_scan_or_type">Kode Item Buku (Scan atau Ketik)</string>
+        <string name="label_process_status">Status Proses:</string>
+        <string name="status_ready">Siap.</string>
+
+        <!-- Tombol Utama dan Aksi -->
+        <string name="button_scan">Scan</string>
+        <string name="button_clear">Clear</string>
+        <string name="button_default_action">Lanjutkan</string> <!-- Teks default untuk tombol aksi utama -->
+        <string name="button_start_tagging_process_untagged">Mulai Proses Tag</string>
+        <string name="button_reprocess_tag">Proses Ulang Tag Ini</string>
+        <string name="button_scan_tag_for_tid">Scan Tag (Baca TID)</string> <!-- Jika AWAITING_TAG_FOR_TID_READ digunakan -->
+        <string name="button_reading_tid">Membaca TID…</string>
+        <string name="button_processing_tid">Memproses TID…</string> <!-- Jika TID_READ_AWAITING_EPC_CONFIRM digunakan -->
+        <string name="button_reading_epc">Membaca EPC…</string>
+        <string name="button_confirm_write_tag">YA, TULIS TAG</string>
+        <string name="button_writing_to_tag">Menulis ke Tag…</string>
+        <string name="button_retry_process">Coba Lagi Proses</string>
+        <string name="button_start_initial">Mulai</string> <!-- Jika tidak ada buku saat error -->
+        <!-- <string name="button_search">Cari</string> --> <!-- Jika ada tombol search manual -->
+        <!-- <string name="button_cancel_operation">Batal Operasi</string> --> <!-- Jika ada tombol batal terpisah -->
+
+
+        <!-- Label untuk Detail Buku dari Database -->
+        <string name="label_item_code">Kode Item:</string>
+        <string name="label_book_title">Judul Buku:</string>
+        <string name="label_pairing_status">Status Pairing:</string>
+        <string name="label_epc_database">EPC (Database):</string>
+        <string name="label_tid_database">TID (Database):</string>
+
+        <!-- Label untuk Informasi Tag yang Terbaca dari Reader -->
+        <string name="label_tid_scanned_on_tag">TID Terbaca (Tag):</string>
+        <string name="label_epc_scanned_on_tag">EPC Terbaca (Tag):</string> <!-- Default, bisa diganti oleh Activity -->
+        <string name="label_epc_current_on_tag">EPC di Tag:</string>
+        <string name="label_epc_target_to_write">Target EPC:</string>
+        <string name="label_epc_newly_written">EPC Baru:</string>
+
+        <!-- Status Pairing (untuk ditampilkan di UI dari enum PairingStatus) -->
+        <string name="status_pairing_not_paired">BELUM DITAG</string>
+        <string name="status_pairing_pending">PAIRING DITUNDA</string>
+        <string name="status_pairing_write_pending">MENUNGGU TULIS EPC</string>
+        <string name="status_pairing_write_success">BERHASIL DITAG</string>
+        <string name="status_pairing_write_failed">GAGAL TULIS EPC</string> <!-- Dulu PAIRED_WRITE_FAILED -->
+        <string name="status_pairing_failed">GAGAL PAIRING</string>
+        <string name="status_no_rfid_data">TIDAK ADA</string>
+        <string name="status_no_tid_data">TID BELUM ADA</string>
+
+        <!-- Pesan Toast -->
+        <string name="toast_retrying_process">Mencoba lagi proses untuk buku saat ini…</string>
+        <string name="toast_no_book_to_retry">Tidak ada buku yang dipilih untuk dicoba lagi.</string>
+        <string name="toast_action_not_available_for_state">Aksi tidak tersedia untuk state saat ini: %s</string>
+        <!-- Anda mungkin ingin memisahkan pesan error spesifik jika sering digunakan -->
+        <!-- Contoh: <string name="toast_error_generic">Terjadi kesalahan.</string> -->
+
+        <!-- Dialog Konfirmasi Clear -->
+        <string name="dialog_title_confirm_clear">Konfirmasi Hapus</string>
+        <string name="dialog_message_confirm_clear">Anda yakin ingin menghapus data buku saat ini dan memulai dari awal?</string>
+        <string name="dialog_button_yes_clear">Ya, Hapus</string>
+        <!-- ... string Anda yang sudah ada ... -->
+        <string name="error_reader_disconnected">Koneksi reader UHF terputus.</string>
+        <string name="status_target_tag_found">Tag target ditemukan: %s</string>
+        <string name="status_target_tag_found_with_tid">Target: %1$s (TID: %2$s)</string>
+        <string name="error_failed_to_read_target_tag">Gagal membaca tag target: %s</string>
+        <string name="error_failed_to_read_single_tag">Gagal membaca tag tunggal: %s</string>
+        <string name="status_no_tags_found_after_scan">Tidak ada tag ditemukan.</string>
+        <!-- uhf_scan_stopped sudah ada -->
+        <string name="status_write_epc_success">Berhasil menulis EPC baru: %s</string>
+        <string name="error_write_epc_failed">Gagal menulis EPC: %s</string>
+        <string name="status_lock_tag_success">Berhasil mengunci memori tag.</string>
+        <string name="error_lock_tag_failed">Gagal mengunci memori tag: %s</string>
+        <string name="error_operation_in_progress">Operasi lain sedang berjalan. Harap tunggu.</string>
+        <!-- reader_not_ready sudah ada -->
+        <!-- status_membaca sudah ada -->
+        <!-- status_membaca_target sudah ada -->
+        <string name="error_no_target_epc_for_write">EPC target belum ditentukan untuk operasi tulis.</string>
+        <string name="error_invalid_epc_format_specific_length">Format EPC baru tidak valid (harus %d karakter hex).</string>
+        <string name="status_writing_epc">Menulis EPC: %s…</string>
+        <string name="error_no_target_epc_for_lock">EPC target belum ditentukan untuk operasi kunci.</string>
+    <string name="hint_select_q_value">Select Q Value</string>
+        <!-- ... string lain ... -->
+        <string name="title_filter_page">Filter Buku</string>
+        <string name="label_opname_status">Status Opname</string>
+        <string name="filter_status_all">Semua Status</string>
+        <string name="filter_status_found">Ditemukan</string>
+        <string name="filter_status_not_scanned">Belum Ditemukan</string>
+        <string name="filter_status_missing">Hilang</string>
+        <string name="filter_status_new_or_unexpected">Baru / Tak Terduga</string>
+
+        <string name="hint_filter_title">Filter berdasarkan Judul</string>
+        <string name="hint_filter_item_code">Filter berdasarkan Kode Item</string>
+        <string name="hint_filter_location">Filter berdasarkan Lokasi</string>
+        <string name="hint_filter_epc">Filter berdasarkan EPC</string>
+        <string name="filter_is_new_or_unexpected">Hanya tampilkan item baru/tak terduga</string>
+
+        <string name="button_reset_filter">Reset</string>
+        <string name="button_apply_filter">Terapkan</string>
+    <string name="button_filter_label">Filter Data Buku</string>
+    <string name="button_filter_label_active">Filter (Aktif)</string>
+    <string name="error_processing_data">Error: %s</string>
+    <string name="filter_all_active">Filter Semua</string>
+    <string name="error_adding_new_item_to_db">Error: %s</string>
+    <string name="prefix_item_code">Item Code: %s</string>
+    <string name="prefix_epc">EPC: %s</string>
+    <string name="prefix_status">Status: %s</string>
+    <string name="prefix_actual_location">Lokasi: %s</string>
+    <string name="message_no_items_in_report">Tidak ada item untuk ditampilkan dalam laporan.</string>
+    <string name="error_loading_report_items">Error loading report items: %s</string>
+        <!-- ... string lain ... -->
+        <string name="error_invalid_report_id">ID Report tidak valid.</string>
+        <string name="title_report_detail_loading">Memuat Detail Report...</string>
+        <string name="title_report_detail_prefix">Detail: %s</string> <!-- %s untuk nama report -->
+        <string name="report_session_name_prefix">Sesi: %s</string> <!-- %s untuk nama report -->
+        <string name="report_stats_format">Total: %1$d, Ditemukan: %2$d, Hilang: %3$d, Baru/Tak Terduga: %4$d</string>
+        <string name="title_report_not_found">Report Tidak Ditemukan</string>
+        <string name="error_report_not_found_detail">Detail untuk report ini tidak dapat ditemukan.</string>
+        <string name="error_loading_report_header">Gagal memuat informasi report.</string>
+        <string name="message_no_items_match_filter">Tidak ada item yang cocok dengan filter Anda.</string>
+        <string name="active_filter_prefix">Filter Aktif: %s</string>
+
+        <!-- Dari ReportItemAdapter (jika belum ada) -->
+        <string name="prefix_expected_location">Lokasi Seharusnya: %s</string>
+    <string name="title_report_error">Report Error</string>
+    <string name="title_activity_report_detail">Detail Report</string>
+    <string name="message_no_found_items_with_code_to_export">Tidak ada item yang ditemukan untuk diekspor (seharusnya sudah dicek).</string>
+    <string name="export_txt_success">Expor ke TXT berhasil: %s</string>
+    <string name="export_txt_failed">Expor ke TXT gagal: %s</string>
+    <string name="action_export_found_txt">Export TXT (Ditemukan)</string>
+    <string name="message_no_found_items_to_export">Tidak ada item yang ditemukan untuk diekspor (seharusnya sudah dicek).</string>
+    <string name="stop_barcode_scan_before_uhf">Stop scan</string>
+    <string name="stop_uhf_scan_before_barcode">Stop scan</string>
+    <string name="toast_operation_in_progress">Operasi sedang berlangsung, harap tunggu...</string>
+    <string name="toast_use_scan_barcode_button_or_physical_trigger">Gunakan tombol Pindai Barcode atau trigger fisik.</string>
+    <string name="confirm_write_tag_prefix_toast">KONFIRMASI PENULISAN TAG</string>
+    <string name="successfully_saved_indicator_toast">berhasil disimpan</string>
+    <string name="error_indicator_toast">Error:</string>
+    <string name="failed_indicator_toast">Gagal</string>
+    <string name="timeout_indicator_toast">Timeout</string>
+    <string name="not_found_indicator_toast">tidak ditemukan</string>
+    <string name="button_stop_read">Stop</string>
+    <string name="status_radar_idle_no_target_set_but_specific_range">No Target</string>
+    <string name="status_radar_searching_epc">Searching: %s</string>
+    <string name="title_all_books">Semua Buku</string>
+    <string name="message_no_books_to_display">Tidak ada buku yang ditampilkan</string>
+    <string name="title_activity_book_list_detail_default">List Buku</string>
+    <string name="error_filter_not_provided">Tidak ada kriteria filter</string>
+    <string name="message_no_books_match_filter">Tidak ada buku yang cocok dengan filter Anda.</string>
+    <string name="message_no_items_for_this_report">Tidak ada item untuk ditampilkan dalam laporan.</string>
+    <string name="filter_desc_status">Filter Status: %s</string>
+    <string name="filter_desc_title">Filter Judul: %s</string>
+    <string name="filter_desc_item_code">Filter Item Code: %s</string>
+    <string name="filter_desc_location">Filter Lokasi: %s</string>
+    <string name="filter_desc_epc">Filter EPC: %s</string>
+    <string name="filter_desc_new_unexpected_true">Filter Baru/Tak Terduga</string>
+    <string name="filter_desc_new_unexpected_false">Filter Tidak Baru/Tak Terduga</string>
+    <string name="filter_desc_active_prefix">Filter Aktif: %s</string>
+    <string name="status_not_applicable_short">Status Tidak Tersedia</string>
+    <string name="identifier_unknown">Identifier Tidak Tersedia</string>
+    <string name="title_unknown_item">Judul Tidak Tersedia</string>
+    <string name="location_unknown">Lokasi Tidak Tersedia</string>
+    <string name="location_not_applicable_short">Lokasi Tidak Tersedia</string>
+    <string name="message_no_data_to_export">Tidak ada data untuk diekspor.</string>
+    <string name="message_no_valid_item_codes_to_export">Tidak ada kode item yang valid untuk diekspor.</string>
+    <string name="message_export_txt_success">Expor ke TXT berhasil: %s</string>
+    <string name="message_export_txt_failed_save">Expor ke TXT gagal: %s</string>
+    <string name="message_export_txt_failed_exception">Export TXT gagal (%s)</string>
+    <string name="prefix_status_opname">Status Opname: %s</string>
+    <string name="prefix_status_pairing">Status Pairing: %s</string>
+    <string name="prefix_last_seen">Last Seen Info: %s</string>
+    <string name="location_scan_not_recorded">Scanned Location: Tidak Tercatat</string>
+    <string name="epc_not_available_short">EPC Tidak Tersedia</string>
+    <string name="title_activity_report_detail_default">Report Detail</string>
+    <string name="message_exporting_data">Exporting data...</string>
+    <string name="filter_not_active_placeholder">Filter tidak aktif</string>
+    <string name="message_no_items_in_report_initial">Tidak ada item untuk ditampilkan dalam laporan.</string>
+    <string name="error_no_app_to_open_file">Error: Tidak ada aplikasi untuk membuka file.</string>
+    <string name="error_failed_to_open_file">Error: Gagal membuka file. %S.</string>
+    <string name="message_no_reports_available">Tidak ada laporan yang tersedia.</string>
+    <string name="message_report_selected">Report yang dipilih: %s</string>
+    <string name="message_no_reports_match_filter">Tidak ada laporan yang sesuai</string>
+    <string name="sort_date_desc">Tanggal terbaru</string>
+    <string name="sort_date_asc">Tanggal terakhir</string>
+    <string name="sort_name_asc">A-Z</string>
+    <string name="sort_name_desc">Z-A</string>
+    <string name="dialog_report_filter">Report Filter</string>
+    <string name="action_filter_reports">Filter Laporan</string>
+    <string name="action_sort_reports">Sort Laporan</string>
+    <string name="action_clear_filters_sort">Clear Filter/Sort</string>
+    <string name="filter_indicator_name">Nama: %s</string>
+    <string name="filter_indicator_date">Tanggal: %s</string>
+    <string name="sort_indicator_prefix">Urutkan berdasarkan: %s</string>
+    <string name="sort_indicator_date_desc">Tanggal terbaru</string>
+    <string name="sort_indicator_date_asc">Tanggal terakhir</string>
+    <string name="sort_indicator_name_asc">A-Z</string>
+    <string name="sort_indicator_name_desc">Z-A</string>
+    <string name="message_filters_cleared">Filter telah dibersihkan.</string>
+    <string name="message_sort_cleared">Sort telah dibersihkan.</string>
+    <string name="filter_by_date_range">Filter berdasarkan Tanggal</string>
+    <string name="hint_start_date">Start Date</string>
+    <string name="hint_end_date">End Date</string>
+    <string name="filter_by_report_name_hint">Filter berdasarkan Nama Laporan</string>
+    <string name="dialog_title_filter_reports">Filter Laporan</string>
+    <string name="error_invalid_date_range">Invalid Date Range</string>
+    <string name="error_invalid_date_format">Invalid Date Format</string>
+    <string name="message_filter_applied">Filter telah diterapkan.</string>
+    <string name="clear_filter_short">Clear Filter</string>
+    <string name="message_filters_cleared_from_dialog">Filter telah dibersihkan.</string>
+    <string name="content_desc_select_start_date">Select Start Date</string>
+    <string name="content_desc_select_end_date">Select End Date</string>
+    <string name="apply">Apply</string>
+    <string name="scan_barcode">Scan Barcode</string>
+    <string name="button_reading_initial_epc">Membaca EPC Awal…</string>
+    <string name="button_reading_tid_with_filter">Membaca TID dengan Filter…</string>
+    <string name="label_epc_initial_read">EPC Awal: %s</string>
+    <string name="opname_status_new_item_detected">Item Baru/Tak Terduga Ditemukan</string>
+    <string name="title_activity_book_check">Cek Detail Buku</string>
+    <string name="instruction_book_check">Pindai Barcode atau Tag UHF Buku</string>
+    <string name="button_scan_barcode">Barcode</string>
+    <string name="button_scan_uhf">UHF</string>
+    <string name="status_waiting_for_scan">Menunggu pemindaian...</string>
+    <string name="status_searching_book">Mencari buku...</string>
+    <string name="status_book_found_colon">Buku ditemukan:</string> <!-- Tambahkan titik dua jika perlu -->
+    <string name="status_book_not_found">Buku tidak ditemukan di database.</string>
+    <string name="status_scan_failed">Pemindaian gagal: %s</string>
+    <string name="status_sdk_error">Error SDK: %s</string>
+    <string name="button_clear_check_result">Bersihkan &amp; Scan Lagi</string>
+    <string name="text_not_available_short">N/A</string>
+
+    <string name="label_detail_item_code">Kode Item:</string>
+    <string name="label_detail_author">Penulis:</string>
+    <string name="label_detail_publisher">Penerbit:</string>
+    <string name="label_detail_year">Tahun Terbit:</string>
+    <string name="label_detail_location">Lokasi (DB):</string>
+    <string name="label_detail_rfid_tag">Tag RFID (EPC):</string>
+    <string name="label_detail_tid">TID:</string>
+    <string name="label_detail_pairing_status">Status Pairing:</string>
+    <string name="label_detail_opname_status">Status Opname:</string>
+    <string name="label_detail_last_seen">Terakhir Dilihat:</string>
+    <string name="opname_status_found">Ditemukan</string>
+    <string name="opname_status_new_item_detected_check">Tag Baru/Tak Dikenal</string> <!-- Untuk kasus di BookCheck -->
+    <!-- Untuk lastScanMessage saat buku ditemukan -->
+    <string name="last_scan_found">Ditemukan: %1$s (%2$s) di %3$s</string> <!-- %1: item_code, %2: title, %3: location -->
+    <string name="last_scan_already_found">Sudah ditemukan: %1$s (%2$s)</string> <!-- %1: item_code, %2: title -->
+
+    <!-- Untuk lastScanMessage saat buku TIDAK ditemukan / tag baru -->
+    <string name="last_scan_unknown">Tag/Barcode Baru: %1$s</string> <!-- %1: EPC atau barcode tak dikenal -->
+    <string name="last_scan_unknown_already_logged">Tag/Barcode Baru (lagi): %1$s</string>
+    <string name="last_scan_new_item_added">Tag/Barcode Baru Ditambahkan: %1$s</string> <!-- Pesan jika item baru berhasil ke DB -->
+
+    <!-- String untuk Toast (bisa sama atau berbeda dari lastScanMessage) -->
+    <string name="scan_item_not_in_master_new">Item (%1$s: %2$s) tidak ada di master.</string> <!-- %1: ScanMethod, %2: identifier -->
+    <!-- String lain yang sudah Anda miliki -->
+    <string name="barcode_scan_finished_data_received">Barcode Scan Selesai: Data %1$s</string>
+    <!-- Untuk BookCheckViewModel -->
+    <string name="status_ready_to_scan_book">Siap untuk memindai buku</string>
+    <string name="status_scanning_uhf_for_book">Memindai buku via UHF...</string>
+    <string name="status_scanning_barcode_for_book">Memindai buku via Barcode...</string>
+    <string name="status_scan_stopped_by_user">Pindai dihentikan oleh pengguna</string>
+    <string name="status_scan_stopped_or_finished">Pindai selesai atau dihentikan</string>
+    <string name="status_processing_epc">Memproses EPC: %s</string>
+    <string name="status_processing_barcode">Memproses Barcode: %s</string>
+    <string name="identifier_empty_received">Identifier kosong diterima</string>
+    <string name="status_searching_book_with_id">Mencari buku dengan ID: %s</string>
+    <string name="status_book_found_colon_title">Buku ditemukan: %s</string>
+    <string name="status_book_not_found_with_id">Buku tidak ditemukan (ID: %s)</string>
+    <string name="error_processing_identifier">Gagal memproses identifier: %s</string>
+    <string name="reader_uhf_not_ready">Reader UHF tidak siap</string>
+    <string name="reader_uhf_busy_other_op">Reader UHF sedang digunakan operasi lain</string>
+    <string name="scanner_barcode_not_ready">Scanner barcode tidak siap</string>
+    <string name="scanner_barcode_busy_other_op">Scanner barcode sedang digunakan operasi lain</string>
+
+    <!-- Untuk BookCheckActivity (teks tombol) -->
+    <string name="button_start_uhf_scan_check">Scan UHF Buku</string>
+    <string name="button_stop_uhf_scan_check">Stop UHF</string>
+    <string name="button_start_barcode_scan_check">Scan Barcode Buku</string>
+    <string name="button_stop_barcode_scan_check">Stop Barcode</string>
+     <!-- Contoh untuk UI Cek Buku -->
+    <string name="text_date_format_error">Format tanggal tidak valid</string>
+    <string name="button_stop_scan_book">Stop Scan</string>
+    <string name="button_start_scan_book">Start Scan</string>
+    <string name="status_scanning_uhf_for_book_single">Scanning UHF for Book</string>
+    <string name="scanner_barcode_failed_to_start_exception">Barcode Scanner failed to start: %s</string>
+    <string name="scanner_barcode_not_ready_or_fail_open">Barcode Scanner not ready or failed to open</string>
+    <string name="scanner_barcode_failed_to_start">Barcode Scanner failed to start</string>
+    <string name="content_desc_radar_arrow">Radar Arrow</string>
+    <string name="angle_display_format">Angle: %d</string>
+    <string name="title_activity_read_barcode">Baca Barcode</string>
+    <string name="label_last_scanned_barcode">Hasil Pindai Barcode Terakhir</string>
+    <string name="status_press_trigger_to_scan">Tekan tombol scan untuk memulai</string>
+    <string name="tombol_pindai_barcode">Tombol Pindai Barcode</string>
+    <string name="action_clear_list">Bersihkan Daftar</string>
+    <string name="content_desc_clear_list">Tombol untuk membersihkan daftar hasil pindaian</string>
+</resources>
